@@ -170,7 +170,7 @@ jobs:
       # leaves an AUTHORIZATION header for GITHUB_TOKEN in .git/config
       # where every package in the tree could read it. Nothing after the
       # checkout uses git.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -218,7 +218,7 @@ jobs:
           echo "vsix_sha256=${digest}" >> "$GITHUB_OUTPUT"
 
       - name: Upload .vsix artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: vsix
           path: '*.vsix'
@@ -245,7 +245,7 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -254,7 +254,7 @@ jobs:
       # ~/.npm on the host to keep out of. Same as build, above.
 
       - name: Download .vsix artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: vsix
           path: ${{ runner.temp }}/vsix/
@@ -322,12 +322,12 @@ jobs:
       # a checkout was a cost with nothing to buy. It now has something
       # to buy: tools/vsix-digest.sh, which is the thing that makes the
       # attached file provably the published one.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Download .vsix artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: vsix
           path: ${{ runner.temp }}/vsix/
