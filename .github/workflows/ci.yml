@@ -142,7 +142,7 @@ jobs:
       # looks at the working tree, so a fork's content never reaches
       # the shared static pool -- which is why this job, unlike the two
       # below, carries no fork guard.
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         id: filter
         if: github.event_name == 'pull_request'
         with:
@@ -206,7 +206,7 @@ jobs:
         || github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       # The runner context is not available in a job-level env: block
       # (actionlint catches this; GitHub's own context-availability
@@ -255,7 +255,7 @@ jobs:
         || github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       # See the same step in build-test-lint: a job-level env: block
       # cannot see the runner context.
@@ -330,7 +330,7 @@ jobs:
         || github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
