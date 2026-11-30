@@ -21,25 +21,9 @@
       "sha": "09e5f8048d911f5e16f455508d63e101b1fee2ce",
       "date": "2026-09-23"
     },
-    ".github/workflows/ci.yml": {
-      "sha": "f34949b1cc4647e279c228a4702e672d61c3ffa9",
-      "date": "2026-10-28"
-    },
-    ".github/workflows/codeql-analysis.yml": {
-      "sha": "f7cf4dfeeb4b243b650448f4fd3baa581158e29a",
-      "date": "2026-10-21"
-    },
     ".github/workflows/export-repo-config.yml": {
       "sha": "b9b3936053b8685ef0ae47f656b2f35aa62ba637",
       "date": "2026-10-18"
-    },
-    ".github/workflows/mermaid-lint.yml": {
-      "sha": "29408a6b2da8760271d2614561adff59683f53f7",
-      "date": "2026-10-28"
-    },
-    ".github/workflows/pr-re-review.yml": {
-      "sha": "68425cd384443ae15a909832693af1df01414c38",
-      "date": "2026-10-04"
     },
     ".github/workflows/pr-retest.yml": {
       "sha": "dab99349ea1867e984ae0e5fc73f70ec00cb519b",
@@ -48,14 +32,6 @@
     ".github/workflows/prune-reviews.yml": {
       "sha": "e26503ce741b47a1e1fa6edceae8ab710619ac54",
       "date": "2026-11-22"
-    },
-    ".github/workflows/release.yml": {
-      "sha": "50c9210696eeced839c47c639d0dfbf3f4272022",
-      "date": "2026-10-21"
-    },
-    ".github/workflows/secret-scan.yml": {
-      "sha": "445bfe913dde157016f45ff6c93b7e78819e9f75",
-      "date": "2026-10-21"
     },
     "AGENTS.md": {
       "sha": "d6e4ef769e6b7380cc8193bb4a67a53769460174",
