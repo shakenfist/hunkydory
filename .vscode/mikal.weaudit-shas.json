@@ -9,14 +9,6 @@
       "sha": "e1e9f80b8dfc29fbc9440143fd2f804d43bace80",
       "date": "2026-09-16"
     },
-    ".github/exported-config/ruleset-develop-branch.json": {
-      "sha": "700dbd6adc6b116b2b90eea88a1d22b7e95cda4b",
-      "date": "2026-11-01"
-    },
-    ".github/exported-config/ruleset-release-tags.json": {
-      "sha": "f563227f0416ea9e7320ea9107d73fb612024342",
-      "date": "2026-09-23"
-    },
     ".github/exported-config/rulesets-summary.json": {
       "sha": "09e5f8048d911f5e16f455508d63e101b1fee2ce",
       "date": "2026-09-23"

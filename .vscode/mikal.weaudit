@@ -21,10 +21,6 @@
       "author": "mikal"
     },
     {
-      "path": ".github/exported-config/ruleset-release-tags.json",
-      "author": "mikal"
-    },
-    {
       "path": ".github/exported-config/rulesets-summary.json",
       "author": "mikal"
     },
@@ -222,14 +218,6 @@
     },
     {
       "path": "AGENTS.md",
-      "author": "mikal"
-    },
-    {
-      "path": ".github/exported-config/ruleset-develop-branch.json",
-      "author": "mikal"
-    },
-    {
-      "path": ".github/exported-config",
       "author": "mikal"
     },
     {
