@@ -197,10 +197,6 @@
       "author": "mikal"
     },
     {
-      "path": "tools/mermaid-lint.sh",
-      "author": "mikal"
-    },
-    {
       "path": "tools/review-tracking.sh",
       "author": "mikal"
     },
@@ -229,23 +225,11 @@
       "author": "mikal"
     },
     {
-      "path": "docs/development.md",
-      "author": "mikal"
-    },
-    {
-      "path": "docs",
-      "author": "mikal"
-    },
-    {
       "path": ".github/exported-config/ruleset-develop-branch.json",
       "author": "mikal"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
-      "author": "mikal"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
       "author": "mikal"
     },
     {

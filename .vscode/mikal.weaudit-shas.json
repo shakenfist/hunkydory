@@ -21,10 +21,6 @@
       "sha": "09e5f8048d911f5e16f455508d63e101b1fee2ce",
       "date": "2026-09-23"
     },
-    ".github/workflows/ci.yml": {
-      "sha": "44dd2bdf1ffecc1d79ed342edcb4d85bab0672a7",
-      "date": "2026-12-04"
-    },
     ".github/workflows/codeql-analysis.yml": {
       "sha": "abdba0a960abdd6d89f02b78b58ff89c07f6aefd",
       "date": "2026-12-04"
@@ -84,10 +80,6 @@
     "docs/component.yml": {
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
-    },
-    "docs/development.md": {
-      "sha": "7584479545e4cc9cb5447f3dfa54021529dc5708",
-      "date": "2026-11-29"
     },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
@@ -220,10 +212,6 @@
     "tools/marketplace-token.mjs": {
       "sha": "2cf09e86506733658f02f79dda4f7d7b09ca9c1f",
       "date": "2026-09-22"
-    },
-    "tools/mermaid-lint.sh": {
-      "sha": "22f14bf915f76875950bb5589212b55ab0a91db1",
-      "date": "2026-10-28"
     },
     "tools/publish-marketplace.sh": {
       "sha": "ef061e2182ca6833515a7282d4bd957264228953",
