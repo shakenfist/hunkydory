@@ -5,9 +5,10 @@
 # -- which is exactly what pre-commit runs locally, so this job cannot
 # drift from what a contributor sees before pushing. pre-commit runs
 # every hook in .pre-commit-config.yaml (shellcheck, gitleaks,
-# skillsaw and check-node itself), which is what closes the CI half of
-# the fleet's llm-context-lint-ci criterion: a hook nobody remembers to
-# `pre-commit install` for still gates a pull request.
+# skillsaw, the source size ratchet and check-node itself), which is
+# what closes the CI half of the fleet's llm-context-lint-ci and
+# source-size-ratchet criteria: a hook nobody remembers to `pre-commit
+# install` for still gates a pull request.
 #
 # npm_config_cache is pointed at runner.temp on both jobs. The static
 # runners are a shared, non-ephemeral pool -- other repositories run on
