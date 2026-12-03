@@ -9,13 +9,33 @@
       "sha": "e1e9f80b8dfc29fbc9440143fd2f804d43bace80",
       "date": "2026-09-16"
     },
+    ".github/exported-config/ruleset-develop-branch.json": {
+      "sha": "a8efe41fe1692e74cb9ba3c4713dbc77b07e8191",
+      "date": "2026-12-04"
+    },
+    ".github/exported-config/ruleset-release-tags.json": {
+      "sha": "69befd4f331865468fbd7468a808ca3e344bf175",
+      "date": "2026-12-04"
+    },
     ".github/exported-config/rulesets-summary.json": {
       "sha": "09e5f8048d911f5e16f455508d63e101b1fee2ce",
       "date": "2026-09-23"
     },
+    ".github/workflows/ci.yml": {
+      "sha": "44dd2bdf1ffecc1d79ed342edcb4d85bab0672a7",
+      "date": "2026-12-04"
+    },
+    ".github/workflows/codeql-analysis.yml": {
+      "sha": "abdba0a960abdd6d89f02b78b58ff89c07f6aefd",
+      "date": "2026-12-04"
+    },
     ".github/workflows/export-repo-config.yml": {
       "sha": "b9b3936053b8685ef0ae47f656b2f35aa62ba637",
       "date": "2026-10-18"
+    },
+    ".github/workflows/pr-re-review.yml": {
+      "sha": "c7fe14603b162294f32435b14eb7b18de5e05b91",
+      "date": "2026-12-04"
     },
     ".github/workflows/pr-retest.yml": {
       "sha": "dab99349ea1867e984ae0e5fc73f70ec00cb519b",
@@ -24,6 +44,14 @@
     ".github/workflows/prune-reviews.yml": {
       "sha": "e26503ce741b47a1e1fa6edceae8ab710619ac54",
       "date": "2026-11-22"
+    },
+    ".github/workflows/release.yml": {
+      "sha": "38935227f9ecaf729417e0a8acd452bb8a22c0aa",
+      "date": "2026-12-04"
+    },
+    ".github/workflows/secret-scan.yml": {
+      "sha": "0677195bb6d4dca2996f30ce7c174fddb19f7704",
+      "date": "2026-12-04"
     },
     "AGENTS.md": {
       "sha": "d6e4ef769e6b7380cc8193bb4a67a53769460174",
