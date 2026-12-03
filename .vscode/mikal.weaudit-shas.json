@@ -21,6 +21,10 @@
       "sha": "09e5f8048d911f5e16f455508d63e101b1fee2ce",
       "date": "2026-09-23"
     },
+    ".github/workflows/ci.yml": {
+      "sha": "9a2b298451e1b2c813326b75f2adc92bce012f4b",
+      "date": "2026-12-04"
+    },
     ".github/workflows/codeql-analysis.yml": {
       "sha": "abdba0a960abdd6d89f02b78b58ff89c07f6aefd",
       "date": "2026-12-04"
@@ -28,6 +32,10 @@
     ".github/workflows/export-repo-config.yml": {
       "sha": "b9b3936053b8685ef0ae47f656b2f35aa62ba637",
       "date": "2026-10-18"
+    },
+    ".github/workflows/mermaid-lint.yml": {
+      "sha": "b03b52d15c5486cd099dd93c8e75876a03e4fb1f",
+      "date": "2026-12-04"
     },
     ".github/workflows/pr-re-review.yml": {
       "sha": "c7fe14603b162294f32435b14eb7b18de5e05b91",
@@ -80,6 +88,10 @@
     "docs/component.yml": {
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
+    },
+    "docs/development.md": {
+      "sha": "07cd03b1f863e5558799d52e553a23fb9e62665f",
+      "date": "2026-12-04"
     },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
@@ -213,6 +225,10 @@
       "sha": "2cf09e86506733658f02f79dda4f7d7b09ca9c1f",
       "date": "2026-09-22"
     },
+    "tools/mermaid-lint.sh": {
+      "sha": "7b989e8578bf69f11e727548429fc254bc838a72",
+      "date": "2026-12-04"
+    },
     "tools/publish-marketplace.sh": {
       "sha": "ef061e2182ca6833515a7282d4bd957264228953",
       "date": "2026-10-16"
@@ -220,6 +236,10 @@
     "tools/review-tracking.sh": {
       "sha": "fcadd30b9cea7aec8c747c7f43ef1864bc01bbef",
       "date": "2026-10-28"
+    },
+    "tools/source-size-ratchet.py": {
+      "sha": "f07378a356f391be5a6c6d8d949bc1607786c618",
+      "date": "2026-12-04"
     },
     "tools/vsix-digest.sh": {
       "sha": "2ab84621062c3dcb55f5d483d2c381bf8f7650ad",
