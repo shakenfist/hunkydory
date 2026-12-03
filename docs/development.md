@@ -83,6 +83,23 @@ credentials, and review the whole diff with that in mind before
 enqueueing it; changes under `.github/` and `tools/` deserve the closest
 reading.
 
+## The source size ratchet
+
+No tracked source file may grow past 1,500 lines unless the pull request
+that grows it says so. `tools/source-size-ratchet.py`, a pre-commit hook and
+so part of `ci.yml`'s pre-commit job, compares every source file with
+`tools/source-size-baseline`, which lists each file over the threshold and
+the length it may not exceed. Nothing here is over it yet, so the baseline
+holds only its header.
+
+A pull request that has a good reason to take a file past the line, or to
+grow one already listed, adds or raises its entry by hand and says in its
+description why the file should grow rather than split. Shrinking needs no
+edit; `python3 -I tools/source-size-ratchet.py --update` tightens the
+baseline when you want it tidied. The script is a byte-identical copy of
+shakenfist/development's `templates/source-size-ratchet/`, whose README says
+what it counts and why, so change it there rather than here.
+
 ## Dependency updates
 
 Renovate proposes dependency updates, but no workflow in this repository

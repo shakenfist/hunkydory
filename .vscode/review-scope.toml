@@ -81,6 +81,14 @@ include = [
 # AGENTS.md, ARCHITECTURE.md and PUSH-AUDIT.md out, and
 # .github/actionlint.yaml is reviewed despite the blanket '*.yaml'
 # that keeps .pre-commit-config.yaml out.
+#
+# tools/source-size-baseline is out despite 'tools/*'. It is written by
+# tools/source-size-ratchet.py, which rewrites the whole file on every
+# --update, so no mark on it would survive; the hand edits it takes --
+# raising an entry, or adding one for a file that has just crossed the
+# threshold -- are one-line diffs reviewed in the pull request that
+# makes them, which is the point of the ratchet. Left in scope, it
+# would sit in the review queue permanently stale.
 exclude = [
     'out/*',
     '*.md',
@@ -97,4 +105,5 @@ exclude = [
     '.gitignore',
     '.vscodeignore',
     'LICENSE',
+    'tools/source-size-baseline',
 ]
