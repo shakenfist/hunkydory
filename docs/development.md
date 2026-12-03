@@ -11,7 +11,7 @@ themselves run.
 | `ci.yml` | Pull requests, merge queue entries, dispatch | The build, unit tests and Biome; the pre-commit hooks; the editor tests; the automated reviewer on pull requests; and the "Can enqueue" and "Can merge" checks the merge queue requires. |
 | `secret-scan.yml` | Pull requests, merge queue entries, pushes to `develop`, dispatch | gitleaks over the history. |
 | `codeql-analysis.yml` | Pull requests, merge queue entries, pushes, weekly | CodeQL. |
-| `mermaid-lint.yml` | Pull requests and pushes to `develop` touching markdown, dispatch | Renders every mermaid diagram with `tools/mermaid-lint.sh`. Advisory; see below. |
+| `mermaid-lint.yml` | Pull requests and pushes to `develop` touching markdown, dispatch | Renders every mermaid diagram with the shared `shakenfist/actions/mermaid-lint` action. Advisory; see below. |
 | `release.yml` | A `v*` tag, dispatch | The release, as below. |
 
 On a pull request, `ci.yml`'s jobs skip a change that touches only review
@@ -62,11 +62,12 @@ way.
 and a path-filtered workflow made required never reports on the pull
 requests it filters out, so it would hold them in the queue forever. A red
 "Mermaid lint" on a pull request blocks nothing automatically; fix it
-before enqueueing anyway. `tools/mermaid-lint.sh` runs it by hand. Both
-files are byte-identical copies of shakenfist/development's
-`templates/mermaid-lint/`, so change them there rather than here. Like
-`ci.yml`, the workflow skips a pull request from a fork, and its checkout
-keeps no token.
+before enqueueing anyway. The checker lives in shakenfist/actions and the
+workflow calls it at `@main`; `tools/mermaid-lint.sh` runs the same checker
+by hand from a `shakenfist/actions` clone beside this one. Both files are
+byte-identical copies of shakenfist/development's `templates/mermaid-lint/`,
+so change them there rather than here. Like `ci.yml`, the workflow skips a
+pull request from a fork, and its checkout keeps no token.
 
 Enqueueing a fork's pull request is the point at which its code first
 runs here. On the pull request itself `ci.yml` skips a fork, but a merge
