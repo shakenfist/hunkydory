@@ -2,6 +2,20 @@
 
 What changed in each release of Hunky Dory, newest first.
 
+## 0.3.0 -- 2026-12-06
+
+A maintenance release. Nothing about recounting changed: `src/` and `test/`
+are what 0.2.0 shipped, and the TypeScript pin that compiles them is the
+same 7.0.2, so the extension code in this `.vsix` is the code in the last
+one. What moved is the tooling around it and the documentation.
+
+### Changed
+
+- Packaged with `@vscode/vsce` 4.1.1 and linted with Biome 2.6.9, where
+  0.2.0 used 4.0.0 and 2.5.15.
+- The README links the merge and release documentation, which is new since
+  0.2.0.
+
 ## 0.2.0 -- 2026-10-17
 
 Most of this release fixes recounts that produced a header `git apply`
