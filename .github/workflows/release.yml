@@ -68,6 +68,14 @@
 #   --ignore-scripts, since the design this workflow was written to says
 #   simply "no npm ci".
 #
+# * ci-gate carries a second check the template does not have, and a
+#   checkout to run it: tools/check-release-absent.sh, which refuses a
+#   tag that already has a GitHub Release. The template's projects are
+#   tagged with git and have no comparable footgun; a VS Code extension's
+#   release can be started by publishing a GitHub Release in the web
+#   interface, which creates the tag as a side effect and skips the
+#   version bump. The script's header has the full account.
+#
 # See RELEASE-SETUP.md for one-time configuration steps.
 #
 # Template source: shakenfist/development/templates/release-automation/
@@ -118,6 +126,26 @@ jobs:
       contents: read
 
     steps:
+      # Before the substantive gate, because this one names an operator
+      # mistake and that is the more actionable message when both would
+      # fail: a tag pushed by publishing a GitHub Release by hand can
+      # also be sitting on a commit CI never passed. The checkout is
+      # here only for the script; the step itself makes one API call.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # The tag arrives through the environment rather than interpolated
+      # into the run line, matching HUNKYDORY_RELEASE_TAG in build below.
+      # A git ref may legally contain `$`, a backtick, `;` and `&`, so an
+      # expression expanded into a shell script is an injection whose only
+      # other defence is who may push a tag.
+      - name: Require no GitHub Release for the tag yet
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUNKYDORY_RELEASE_TAG: ${{ github.ref_name }}
+        run: ./tools/check-release-absent.sh "${HUNKYDORY_RELEASE_TAG}"
+
       - name: Require CI success
         uses: shakenfist/actions/require-ci-success@main
         # A few API calls per commit, at most 21 commits, and up to

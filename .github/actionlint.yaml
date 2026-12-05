@@ -7,8 +7,8 @@
 # `claude-code` for pr-re-review.yml.
 #
 # `debian-13-docker` is the fleet's docker-capable VM image, and every
-# job in release.yml but ci-gate, which reads only CI results, runs on
-# it. build and publish-marketplace need the docker daemon, because
+# job in release.yml but ci-gate, which only reads -- CI results, and
+# whether the tag already has a GitHub Release -- runs on it. build and publish-marketplace need the docker daemon, because
 # plain `debian-13` carries neither node nor npm (measured in run
 # 35141854203), so their runtime comes from a pinned node:22 container
 # rather than from the image. The label was left out until a job needed

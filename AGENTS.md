@@ -25,8 +25,10 @@ Guidance for agents working in this repository. See
   release tag is only accepted on a commit whose queue run passed. The one
   exception is prune-reviews' review-state commits, which shakenfist-bot
   pushes directly and the release gate steps across. A new `ci.yml` job
-  goes in the `needs:` of "Can enqueue" and "Can merge". See
-  [docs/development.md](docs/development.md).
+  goes in the `needs:` of "Can enqueue" and "Can merge". A release tag is
+  pushed with git, never by publishing a GitHub Release: that creates the
+  tag as a side effect and skips the version bump, and `ci-gate` refuses
+  it. See [docs/development.md](docs/development.md).
 - `.github/exported-config/` is written by the repository management tooling
   that exports GitHub settings across every repository it manages, so its
   formatting is not this project's to set. `biome.json` points Biome away from

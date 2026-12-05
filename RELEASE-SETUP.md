@@ -473,6 +473,20 @@ deliberate:
    A daily prune-reviews commit on top of it is the exception: the gate
    steps across it to the merge beneath, so tagging `develop`'s tip then
    is fine.
+
+   **Push the tag with git, as above. Do not start a release by publishing
+   a GitHub Release.** The web interface's "Create new tag ... on publish"
+   creates and pushes the tag as a side effect, which triggers
+   `release.yml` — so publishing a release reads like the last step of this
+   list and is actually the first, and it skips step 1 entirely, because
+   nothing in that interface asks for a pull request. The tag then sits on
+   a commit whose `package.json` still declares the previous version, and
+   `build` refuses it. This is how the first attempt at v0.3.0 failed.
+   `ci-gate` now checks for it directly and says so; see
+   [the troubleshooting entry](#a-github-release-already-exists-for-the-tag).
+   The release at the end of a successful run is created by the
+   `github-release` job, with the published `.vsix` attached — there is
+   never one to make by hand.
 3. Watch the `release.yml` run in the Actions tab. `ci-gate` checks CI on
    the tagged commit, `build` produces the `.vsix`, `publish-marketplace`
    ships it to the Marketplace, and `github-release` attaches it to a new
@@ -499,6 +513,30 @@ gate judges each run at its latest attempt; then use **Re-run jobs** on it
 template's
 [recovery table](https://github.com/shakenfist/development/blob/main/templates/release-automation/README.md#recovering-from-a-gate-failure)
 covers each case.
+
+### A GitHub Release already exists for the tag
+
+`ci-gate` ran `tools/check-release-absent.sh` and found a release — draft
+or published — on the tag being released. Nothing was built or published.
+
+Almost always this means the release was started by publishing a GitHub
+Release rather than by pushing a tag, which skips the version bump in
+step 1 of [Cutting a Release](#cutting-a-release). To recover, delete both
+the release and the tag, then start again at step 1:
+
+```bash
+gh release delete v0.3.0 --repo shakenfist/hunkydory --cleanup-tag
+git fetch --prune --prune-tags origin
+```
+
+`--cleanup-tag` removes the tag the release created; without it the tag
+survives the release and the next attempt collides with it. Deleting the
+release alone is not enough for the same reason.
+
+The other way to reach this message is re-running `release.yml` in full on
+a tag whose `github-release` job already succeeded. That is also stopped on
+purpose: a second publish of the same version is not something to do by
+accident. If a re-run is genuinely wanted, delete the release first.
 
 ### `AZURE_CLIENT_ID is not set`, or the same for `AZURE_TENANT_ID`
 

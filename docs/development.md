@@ -142,6 +142,16 @@ the template's
 [recovery table](https://github.com/shakenfist/development/blob/main/templates/release-automation/README.md#recovering-from-a-gate-failure)
 says what to do for each cause.
 
+Push that tag with `git tag` and `git push`, and not by publishing a
+GitHub Release. The web interface creates the tag as a side effect of
+publishing, which triggers the release while skipping the version bump in
+`package.json` that has to precede it, so the build then refuses the tag.
+`ci-gate` checks for a release on the tag and refuses it first, through
+`tools/check-release-absent.sh`; `RELEASE-SETUP.md` has the recovery. The
+release at the end of a successful run is `release.yml`'s own, made by its
+`github-release` job with the published `.vsix` attached, so there is
+never one to create by hand.
+
 Running `release.yml` by hand with `workflow_dispatch` skips the gate
 and the publishing jobs, and only builds the `.vsix`.
 
