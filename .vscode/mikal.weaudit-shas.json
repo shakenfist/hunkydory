@@ -89,10 +89,6 @@
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
     },
-    "docs/development.md": {
-      "sha": "07cd03b1f863e5558799d52e553a23fb9e62665f",
-      "date": "2026-12-04"
-    },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
       "date": "2026-10-17"
@@ -236,10 +232,6 @@
     "tools/review-tracking.sh": {
       "sha": "fcadd30b9cea7aec8c747c7f43ef1864bc01bbef",
       "date": "2026-10-28"
-    },
-    "tools/source-size-ratchet.py": {
-      "sha": "f07378a356f391be5a6c6d8d949bc1607786c618",
-      "date": "2026-12-04"
     },
     "tools/vsix-digest.sh": {
       "sha": "2ab84621062c3dcb55f5d483d2c381bf8f7650ad",
