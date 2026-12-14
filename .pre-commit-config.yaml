@@ -25,7 +25,8 @@ repos:
       # The source size ratchet, from shakenfist/development's
       # templates/source-size-ratchet/: no source file may grow past
       # 1,500 lines, nor past its entry in tools/source-size-baseline,
-      # unless the pull request that grows it edits that entry. The
+      # unless the pull request that grows it edits that entry; comment
+      # blocks have a second baseline, note-only until adopted. The
       # script is a byte-identical copy; change it in the template.
       - id: source-size-ratchet
         name: source size ratchet
@@ -41,9 +42,9 @@ repos:
         # files in the commit: a file's verdict depends on its entry in
         # tools/source-size-baseline, and that file is not source.
         pass_filenames: false
-        # Any source file, the baseline or the exclude file can change
+        # Any source file, a baseline or an exclude file can change
         # the verdict, including on a commit that touches only one of
-        # the latter two, so there is no `files:` pattern that is not
+        # the latter, so there is no `files:` pattern that is not
         # narrower than what the check reads.
         always_run: true
 
