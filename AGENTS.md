@@ -27,6 +27,10 @@ Guidance for agents working in this repository. See
   pushes directly and the release gate steps across. A new `ci.yml` job
   goes in the `needs:` of "Can enqueue" and "Can merge". See
   [docs/development.md](docs/development.md).
+- `SECURITY.md` outside the `per-repository section` markers is synced from
+  shakenfist/development's `templates/security-policy/`: change it there, not
+  here. Only the marked section is
+  this repository's to edit.
 - `.github/exported-config/` is written by the repository management tooling
   that exports GitHub settings across every repository it manages, so its
   formatting is not this project's to set. `biome.json` points Biome away from

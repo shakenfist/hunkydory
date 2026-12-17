@@ -444,6 +444,9 @@ deliberate:
    ships in the `.vsix` and is the Marketplace listing's Changelog tab, and
    the GitHub Release's generated notes are mostly CI and review churn.
 
+   `SECURITY.md` names no version: it says only the most recent minor
+   release receives security fixes, so a release needs no edit to it.
+
    Editing `package.json` by hand instead leaves the lockfile's version
    behind, and nothing will tell you: `npm ci` compares dependencies, not
    the package's own version field, so the release still builds and still
