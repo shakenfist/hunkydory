@@ -57,10 +57,6 @@
       "sha": "0677195bb6d4dca2996f30ce7c174fddb19f7704",
       "date": "2026-12-04"
     },
-    "AGENTS.md": {
-      "sha": "d6e4ef769e6b7380cc8193bb4a67a53769460174",
-      "date": "2026-10-28"
-    },
     "ARCHITECTURE.md": {
       "sha": "bc87d2220e9e1f387178df9deb2f508fd4393dbb",
       "date": "2026-10-17"
@@ -71,10 +67,6 @@
     },
     "README.md": {
       "sha": "af2e70e27edc8d6fb30d4959c48b23c35c47f891",
-      "date": "2026-10-21"
-    },
-    "RELEASE-SETUP.md": {
-      "sha": "b422060ecf4fc801462dbfb2e7dda182c5326597",
       "date": "2026-10-21"
     },
     "biome.json": {
@@ -88,10 +80,6 @@
     "docs/component.yml": {
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
-    },
-    "docs/development.md": {
-      "sha": "5637ae5310df6cdb1d854aff79bc0fd4a692bbb4",
-      "date": "2026-12-18"
     },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
