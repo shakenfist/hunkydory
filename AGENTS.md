@@ -28,7 +28,8 @@ Guidance for agents working in this repository. See
   goes in the `needs:` of "Can enqueue" and "Can merge". See
   [docs/development.md](docs/development.md).
 - `SECURITY.md` outside the `per-repository section` markers is synced from
-  the fleet template: change it there, not here. Only the marked section is
+  shakenfist/development's `templates/security-policy/`: change it there, not
+  here. Only the marked section is
   this repository's to edit.
 - `.github/exported-config/` is written by the repository management tooling
   that exports GitHub settings across every repository it manages, so its

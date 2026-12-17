@@ -20,6 +20,12 @@
 # belongs with the workflows that invoke it rather than a tier below
 # them.
 #
+# SECURITY.md is in although most of it is synced from a fleet template
+# that this repository is told not to edit: the per-repository section
+# is this repository's own claim about what is supported, and a sync
+# that changes the surrounding text expires the mark and sends the file
+# back for a read.
+#
 # `docs/` joins them now. It is the prose half of the same artifact:
 # docs/hunk-format.md and docs/ambiguity.md are what someone reads
 # before touching `resolveCounts`, and AGENTS.md sends them there by
@@ -77,8 +83,8 @@ include = [
 # reading compiler output.
 #
 # The '!' entries are re-includes, putting back a file that a broader
-# pattern on this list takes away: README.md, RELEASE-SETUP.md and the
-# docs/ tree are reviewed despite the blanket '*.md' that keeps
+# pattern on this list takes away: README.md, RELEASE-SETUP.md,
+# SECURITY.md and the docs/ tree are reviewed despite the blanket '*.md' that keeps
 # AGENTS.md, ARCHITECTURE.md and PUSH-AUDIT.md out, and
 # .github/actionlint.yaml is reviewed despite the blanket '*.yaml'
 # that keeps .pre-commit-config.yaml out.
