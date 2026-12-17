@@ -48,6 +48,7 @@ include = [
     'PUSH-AUDIT.md',
     'README.md',
     'RELEASE-SETUP.md',
+    'SECURITY.md',
     'docs/*',
     'tools/*',
 ]
@@ -97,6 +98,7 @@ exclude = [
     '!PUSH-AUDIT.md',
     '!README.md',
     '!RELEASE-SETUP.md',
+    '!SECURITY.md',
     '!docs/*',
     '*.json',
     '!biome.json',

@@ -40,6 +40,13 @@ Those commits change only `REVIEWS.md` and the weAudit files under
 across exactly such a commit to its first parent, so a tag on one that sits
 on top of a queue merge is judged by that merge's queue run.
 
+A security fix takes the same route, with no bypass: develop it in the
+security advisory's private fork, then land it as an ordinary pull request
+through the queue at the moment of disclosure, tag the resulting merge
+commit, and publish the advisory once the release is out. `SECURITY.md`
+promises the fix, the release and the advisory together, and the gate above
+is why the release cannot come from a change merged any other way.
+
 The queue builds one entry at a time (`max_entries_to_build: 1` in the
 `develop` ruleset). The concurrency groups in `ci.yml`,
 `secret-scan.yml` and `codeql-analysis.yml` depend on that: a queue run

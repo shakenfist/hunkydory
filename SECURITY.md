@@ -60,11 +60,15 @@ about.
 Published advisories are listed at
 <https://github.com/shakenfist/hunkydory/security/advisories>.
 
+<!-- Everything outside the per-repository markers is synced from the fleet template; change it there. -->
 <!-- per-repository section: begin -->
 ## Supported versions
 
 Security fixes land on the default branch and ship in the next
-release. Of the published releases, only the most recent release
-series receives security fixes: if you run an older one, please
-upgrade.
+release. While the project is pre-1.0, only the most recent minor
+release (currently 0.2.x) receives security fixes: if you run an
+older one, please upgrade.
+
+The extension published to the VS Code Marketplace under this
+project's publisher is in scope, alongside the source.
 <!-- per-repository section: end -->
