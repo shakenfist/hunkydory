@@ -25,10 +25,6 @@
       "author": "mikal"
     },
     {
-      "path": "tools/container-image.sh",
-      "author": "mikal"
-    },
-    {
       "path": "test/scripts.test.ts",
       "author": "mikal"
     },
