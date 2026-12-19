@@ -95,7 +95,8 @@ include = [
 # raising an entry, or adding one for a file that has just crossed the
 # threshold -- are one-line diffs reviewed in the pull request that
 # makes them, which is the point of the ratchet. Left in scope, it
-# would sit in the review queue permanently stale.
+# would sit in the review queue permanently stale. The same goes for
+# tools/comment-block-baseline, which the script also rewrites whole.
 exclude = [
     'out/*',
     '*.md',
@@ -114,4 +115,5 @@ exclude = [
     '.vscodeignore',
     'LICENSE',
     'tools/source-size-baseline',
+    'tools/comment-block-baseline',
 ]
