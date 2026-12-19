@@ -33,4 +33,4 @@
 # digest silently stops being updated.
 
 IMAGE_TAG="node:22-trixie-slim"
-IMAGE="${IMAGE_TAG}@sha256:c5849ff9c9ebcd66615412f0b548ca5b8ecaef84003dc9ac2e077ebe46aaa3f6"
+IMAGE="${IMAGE_TAG}@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1"
