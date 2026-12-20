@@ -57,6 +57,10 @@
       "sha": "0677195bb6d4dca2996f30ce7c174fddb19f7704",
       "date": "2026-12-04"
     },
+    "AGENTS.md": {
+      "sha": "87bf455b3abaf9a3d7c5d7e5bf9b5ccf30dca287",
+      "date": "2026-12-21"
+    },
     "ARCHITECTURE.md": {
       "sha": "bc87d2220e9e1f387178df9deb2f508fd4393dbb",
       "date": "2026-10-17"
@@ -69,6 +73,14 @@
       "sha": "af2e70e27edc8d6fb30d4959c48b23c35c47f891",
       "date": "2026-10-21"
     },
+    "RELEASE-SETUP.md": {
+      "sha": "615de80d20eeaca6f8d635ff0eb2c47ab3d83d35",
+      "date": "2026-12-21"
+    },
+    "SECURITY.md": {
+      "sha": "01fca74f2db904a8cec308ca31b31a2af02fc6ef",
+      "date": "2026-12-21"
+    },
     "biome.json": {
       "sha": "8681a31e942f3ef80632c087fe86eb0c057401ba",
       "date": "2026-10-28"
@@ -80,6 +92,10 @@
     "docs/component.yml": {
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
+    },
+    "docs/development.md": {
+      "sha": "bb97d3a40e79b60e9863bd834959a209d83108ea",
+      "date": "2026-12-21"
     },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
@@ -188,6 +204,14 @@
     "tools/check-package-contents.sh": {
       "sha": "17037c7e004b678d921adc767012f0f1f46c0bde",
       "date": "2026-10-18"
+    },
+    "tools/comment-block-exclude": {
+      "sha": "2b50a3fb12998ac9f3e1400977576a69d0411b02",
+      "date": "2026-12-21"
+    },
+    "tools/container-image.sh": {
+      "sha": "f4f2c844a13dd3674cf23fd4b4bf8d7ea07aecdc",
+      "date": "2026-12-21"
     },
     "tools/editor-test-docker.sh": {
       "sha": "0df0cc6bc0c097f588796edf3921d9615896e2f2",
