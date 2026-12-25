@@ -209,10 +209,6 @@
       "sha": "2b50a3fb12998ac9f3e1400977576a69d0411b02",
       "date": "2026-12-21"
     },
-    "tools/container-image.sh": {
-      "sha": "f4f2c844a13dd3674cf23fd4b4bf8d7ea07aecdc",
-      "date": "2026-12-21"
-    },
     "tools/editor-test-docker.sh": {
       "sha": "0df0cc6bc0c097f588796edf3921d9615896e2f2",
       "date": "2026-10-17"
