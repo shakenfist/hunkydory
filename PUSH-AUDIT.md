@@ -33,8 +33,9 @@ pre-commit run --all-files
 ```
 
 That one command is `tools/check-node.sh check` (build with `tsc`, unit
-tests with `node --test`, and `biome check`), plus shellcheck over
-`tools/`, gitleaks, and skillsaw. CI runs the same, and the editor tests
+tests with `node --test`, and `biome check`), plus actionlint,
+the source-size ratchet, shellcheck over `tools/`, gitleaks, and
+skillsaw. CI runs the same, and the editor tests
 in a container besides (`tools/editor-test-docker.sh`).
 
 Then, separately, the corpus regression (not part of `pre-commit` because
@@ -131,8 +132,8 @@ Then the judgment-level review of `git diff develop...HEAD`:
   for narrowing a Biome rule in `biome.json` to silence a real finding
   rather than fixing it.
 - **`tools/check-node.sh` is the single source of truth** for build,
-  test and lint, called from `pre-commit` today and from CI once that
-  workflow exists. A fix applied to one caller instead of the script
+  test and lint, called from `pre-commit` and from CI. A fix applied to
+  one caller instead of the script
   itself is the drift this file exists to prevent.
 - **Packaging hygiene.** `.vscodeignore` excludes `src/`, `test/` and
   `docs/` from the published `.vsix`; a new top-level directory that
@@ -230,9 +231,14 @@ copy lives in shakenfist/development at
   earns its length.
 <!-- shared-block-end -->
 
-- In this project, the source-size ratchet is not adopted, so the push
-  auditor applies its rule by hand, reading the length of every file the
-  diff touches.
+- In this project, the source-size ratchet is adopted: `pre-commit` runs
+  `tools/source-size-ratchet.py` against `tools/source-size-baseline`
+  (currently empty) and `tools/comment-block-baseline`, allowing a
+  baselined file 5% past its entry. A diff that grows a baselined file
+  or comment block past that needs a baseline edit and a reason in the
+  pull request description. The ratchet does not check the 800-line
+  candidate threshold, so the push auditor still reads the length of
+  every file the diff touches for that.
 
 <!-- shared-block: log-context v1 -->
 Log context (shared block; do not edit -- the canonical copy
@@ -256,6 +262,10 @@ lives in shakenfist/development at
 - A message with no requester or object behind it, such as one
   about startup or configuration, needs none of this.
 <!-- shared-block-end -->
+
+Nothing in `src/` logs, so this block has no subject here. It is
+embedded for fleet completeness and becomes live only if an output
+channel is added.
 
 <!-- shared-block: plan-references-in-code v1 -->
 Plan references in code (shared block; do not edit -- the
@@ -414,6 +424,11 @@ canonical copy lives in shakenfist/development at
 - This does not apply to a repository whose product is its tooling,
   or to tests which sit outside a Python package.
 <!-- shared-block-end -->
+
+The Python `tests/` and `tools/` layout does not apply here.
+`test/scripts.test.ts`, which guards `tools/build-vsix.sh` and
+`tools/publish-marketplace.sh`, is this repository's tooling test; it
+stays beside the product tests, and `AGENTS.md` treats it separately.
 
 <!-- shared-block: evidence-controls v1 -->
 Evidence discipline (shared block; do not edit -- the canonical
@@ -613,6 +628,11 @@ canonical copy lives in shakenfist/development at
   the operator.
 <!-- shared-block-end -->
 
+This repository has no reading guide, and none is outstanding: for a
+three-module extension, `ARCHITECTURE.md` gives the reading order and
+`AGENTS.md`'s "thing that will catch you out" gives the invariants, and
+together they stand in for one. Do not raise the absence as a finding.
+
 Report findings as a bullet list. "No documentation gaps found" is a
 valid answer.
 
@@ -659,8 +679,9 @@ strangers off the Marketplace.
   `.vscode/` out of the published `.vsix` — shipping source or test
   fixtures is not a vulnerability in itself but widens what an
   installed extension's on-disk footprint exposes.
-- **Workflow triggers.** There is no `.github/workflows/` in this
-  repository yet. If this diff adds one, review it as though it will
+- **Workflow triggers.** This repository has `.github/workflows/`
+  (CI, release, CodeQL and others). If this diff adds or changes one,
+  review it as though it will
   eventually run on the fleet's shared self-hosted runners: check
   authorisation before anything else runs, that `persist-credentials`
   is not left enabled where unnecessary, and that no secret is
