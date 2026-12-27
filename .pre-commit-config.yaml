@@ -24,11 +24,11 @@ repos:
 
       # The source size ratchet, from shakenfist/development's
       # templates/source-size-ratchet/: no source file may grow past
-      # 1,500 lines, nor past its entry in tools/source-size-baseline,
-      # unless the pull request that grows it edits that entry; comment
-      # blocks over fifteen lines are ratcheted the same way against
-      # tools/comment-block-baseline. The script is a byte-identical
-      # copy; change it in the template.
+      # 1,500 lines, nor more than 5% past its entry in
+      # tools/source-size-baseline, unless the pull request that grows
+      # it edits that entry; comment blocks over fifteen lines are
+      # held to tools/comment-block-baseline with no headroom.
+      # The script is a byte-identical copy; change it in the template.
       - id: source-size-ratchet
         name: source size ratchet
         # python3 rather than relying on the copy's executable bit,
@@ -48,6 +48,9 @@ repos:
         # the latter, so there is no `files:` pattern that is not
         # narrower than what the check reads.
         always_run: true
+        # pre-commit prints a passing hook's output only with this, and
+        # without it growth inside the 5% headroom is invisible.
+        verbose: true
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
