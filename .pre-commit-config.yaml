@@ -26,10 +26,9 @@ repos:
       # templates/source-size-ratchet/: no source file may grow past
       # 1,500 lines, nor more than 5% past its entry in
       # tools/source-size-baseline, unless the pull request that grows
-      # it edits that entry; comment
-      # blocks over fifteen lines are ratcheted the same way against
-      # tools/comment-block-baseline. The script is a byte-identical
-      # copy; change it in the template.
+      # it edits that entry; comment blocks over fifteen lines are
+      # ratcheted the same way against tools/comment-block-baseline.
+      # The script is a byte-identical copy; change it in the template.
       - id: source-size-ratchet
         name: source size ratchet
         # python3 rather than relying on the copy's executable bit,

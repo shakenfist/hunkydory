@@ -35,8 +35,8 @@ pre-commit run --all-files
 That one command is `tools/check-node.sh check` (build with `tsc`, unit
 tests with `node --test`, and `biome check`), plus actionlint,
 the source-size ratchet, shellcheck over `tools/`, gitleaks, and
-skillsaw. CI runs the same, and the editor tests
-in a container besides (`tools/editor-test-docker.sh`).
+skillsaw. CI runs the same, and the editor tests in a container
+besides (`tools/editor-test-docker.sh`).
 
 Then, separately, the corpus regression (not part of `pre-commit` because
 it depends on a sibling checkout that will not exist on every machine —
@@ -133,8 +133,8 @@ Then the judgment-level review of `git diff develop...HEAD`:
   rather than fixing it.
 - **`tools/check-node.sh` is the single source of truth** for build,
   test and lint, called from `pre-commit` and from CI. A fix applied to
-  one caller instead of the script
-  itself is the drift this file exists to prevent.
+  one caller instead of the script itself is the drift this file
+  exists to prevent.
 - **Packaging hygiene.** `.vscodeignore` excludes `src/`, `test/` and
   `docs/` from the published `.vsix`; a new top-level directory that
   should ship (or should not) needs a matching line there.
@@ -263,9 +263,11 @@ lives in shakenfist/development at
   about startup or configuration, needs none of this.
 <!-- shared-block-end -->
 
-Nothing in `src/` logs, so this block has no subject here. It is
-embedded for fleet completeness and becomes live only if an output
-channel is added.
+- In this project, nothing in `src/` logs, so this block has no subject
+  here. The only messages `src/` emits are the `vscode.window.show*Message`
+  notifications in `extension.ts`: user-facing rather than logs, and
+  already naming the hunk and reason. The block is embedded for fleet
+  completeness and becomes live only if an output channel is added.
 
 <!-- shared-block: plan-references-in-code v1 -->
 Plan references in code (shared block; do not edit -- the
@@ -425,10 +427,10 @@ canonical copy lives in shakenfist/development at
   or to tests which sit outside a Python package.
 <!-- shared-block-end -->
 
-The Python `tests/` and `tools/` layout does not apply here.
-`test/scripts.test.ts`, which guards `tools/build-vsix.sh` and
-`tools/publish-marketplace.sh`, is this repository's tooling test; it
-stays beside the product tests, and `AGENTS.md` treats it separately.
+- In this project, the Python `tests/` and `tools/` layout does not
+  apply. `test/scripts.test.ts`, which guards `tools/build-vsix.sh` and
+  `tools/publish-marketplace.sh`, is this repository's tooling test; it
+  stays beside the product tests, and `AGENTS.md` treats it separately.
 
 <!-- shared-block: evidence-controls v1 -->
 Evidence discipline (shared block; do not edit -- the canonical
@@ -628,10 +630,11 @@ canonical copy lives in shakenfist/development at
   the operator.
 <!-- shared-block-end -->
 
-This repository has no reading guide, and none is outstanding: for a
-three-module extension, `ARCHITECTURE.md` gives the reading order and
-`AGENTS.md`'s "thing that will catch you out" gives the invariants, and
-together they stand in for one. Do not raise the absence as a finding.
+- In this project, there is no reading guide, and none is outstanding:
+  for a three-module extension, `ARCHITECTURE.md` gives the reading
+  order and `AGENTS.md`'s "thing that will catch you out" gives the
+  invariants, and together they stand in for one. Do not raise the
+  absence as a finding.
 
 Report findings as a bullet list. "No documentation gaps found" is a
 valid answer.
