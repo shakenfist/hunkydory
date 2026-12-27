@@ -234,9 +234,9 @@ copy lives in shakenfist/development at
 - In this project, the source-size ratchet is adopted: `pre-commit` runs
   `tools/source-size-ratchet.py` against `tools/source-size-baseline`
   (currently empty) and `tools/comment-block-baseline`, allowing a
-  baselined file 5% past its entry. A diff that grows a baselined file
-  or comment block past that needs a baseline edit and a reason in the
-  pull request description. The ratchet does not check the 800-line
+  baselined file 5% past its entry and a comment block nothing past
+  its own. A diff that goes further needs a baseline edit and a reason
+  in the pull request description. The ratchet does not check the 800-line
   candidate threshold, so the push auditor still reads the length of
   every file the diff touches for that.
 
