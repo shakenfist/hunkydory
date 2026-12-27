@@ -257,10 +257,6 @@
       "author": "mikal"
     },
     {
-      "path": "PUSH-AUDIT.md",
-      "author": "mikal"
-    },
-    {
       "path": "SECURITY.md",
       "author": "mikal"
     },
@@ -270,14 +266,6 @@
     },
     {
       "path": "RELEASE-SETUP.md",
-      "author": "mikal"
-    },
-    {
-      "path": "docs/development.md",
-      "author": "mikal"
-    },
-    {
-      "path": "docs",
       "author": "mikal"
     },
     {
