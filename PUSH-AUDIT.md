@@ -301,6 +301,14 @@ copy lives in shakenfist/development at
   a marker whose reason is only brevity or convenience, is a finding.
 <!-- shared-block-end -->
 
+- In this project, the subjects are the shell scripts in `tools/`; `src/`
+  is TypeScript throughout and embeds nothing. `tools/marketplace-profile-id.sh`
+  carries two multi-line `node -e` programs that predate this block: they
+  are backlog, not findings against a branch that does not touch them, and
+  should move to a `tools/*.mjs` file (as `marketplace-token.mjs` did) when
+  that script is next changed. The one-expression `node -p` in
+  `tools/build-vsix.sh` is read as a filter, not an embedded program.
+
 <!-- shared-block: plan-references-in-code v1 -->
 Plan references in code (shared block; do not edit -- the
 canonical copy lives in shakenfist/development at
