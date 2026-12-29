@@ -23,9 +23,6 @@ apply judgment. They can be spawned in parallel.
 The management session reviews all findings, fixes any issues, and
 confirms the push.
 
-The default branch is `develop`, not `main`, which is what the diff
-commands below default to.
-
 <!-- shared-block: audit-range-rule v1 -->
 Audit range (shared block; do not edit -- the canonical copy lives
 in shakenfist/development at
@@ -55,7 +52,23 @@ in shakenfist/development at
   was not audited, not that it passed.
 <!-- shared-block-end -->
 
+In this project the default branch is `develop`, not `main`, so the range
+spelled out in every command below is `origin/develop...HEAD`. Each brief
+writes the range as that expression; the management session resolves it
+before handing a brief to a reviewer. Landed work here is a merge-queue
+merge commit, so audit it as `<merge-sha>^1..<merge-sha>`; the exception is
+prune-reviews' direct review-state commits, which are `<first>^..<last>`.
+
 ## Wave 1: Mechanical checks
+
+First fetch and record the range, so every later command and brief uses the
+same one:
+
+```bash
+git fetch origin
+export AUDIT_RANGE="${AUDIT_RANGE:-origin/develop...HEAD}"  # or a landing range
+git diff --shortstat "$AUDIT_RANGE"  # the totals every review reports
+```
 
 ```
 pre-commit run --all-files
@@ -137,8 +150,7 @@ suppressions, and any new runtime dependency. Take that report as input,
 and triage each: blocking or advisory, and why.
 
 Then the judgment-level review of
-`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` (the management session
-replaces that expression with the resolved range):
+`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"`:
 
 - **The vscode-free boundary.** `src/diff.ts` and `src/recount.ts` must
   never import `vscode` — that is what lets the test suite and the
@@ -413,7 +425,7 @@ language. hunkydory's own equivalent, for what actually applies here:
   together, with a stated reason, not as a side effect of an unrelated
   change.
 
-Report findings as a bullet list. For each, state the file, line, and
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list. For each, state the file, line, and
 whether it is blocking or advisory.
 
 ### 2b. Test review
@@ -425,10 +437,8 @@ whether it is blocking or advisory.
 
 **Brief for sub-agent:**
 
-Review `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` for test coverage
-(the management session replaces that expression with the resolved
-range). The suites are
-`test/recount.test.ts` (`node --test`, exercised by `npm test`) and
+Review `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` for test coverage.
+The suites are `test/recount.test.ts` (`node --test`, exercised by `npm test`) and
 `test/corpus.ts` (`npm run corpus`), the round-trip regression against a
 directory of real patches described in `AGENTS.md`.
 
@@ -533,7 +543,7 @@ the change under review and to the findings you report about it:
   in shakenfist/development.
 <!-- shared-block-end -->
 
-Report findings as a bullet list grouped by file.
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list grouped by file.
 
 ### 2c. Documentation review
 
@@ -545,8 +555,7 @@ Report findings as a bullet list grouped by file.
 **Brief for sub-agent:**
 
 Check that documentation matches the current code state. Read
-`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` (the management session
-replaces that expression with the resolved range) and verify:
+`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` and verify:
 
 <!-- shared-block: readme-discipline v2 -->
 README discipline (shared block; do not edit -- the canonical
@@ -710,8 +719,8 @@ canonical copy lives in shakenfist/development at
   invariants, and together they stand in for one. Do not raise the
   absence as a finding.
 
-Report findings as a bullet list. "No documentation gaps found" is a
-valid answer.
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list. "No documentation gaps found" is a
+valid answer only when those totals are non-empty and match the range.
 
 ### 2d. Security review
 
@@ -722,8 +731,7 @@ valid answer.
 
 **Brief for sub-agent:**
 
-Security review of `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` (the
-management session replaces that expression with the resolved range).
+Security review of `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"`.
 Read the actual code, not just the diff summary.
 
 The threat model here is specific to a published editor extension: this
@@ -798,7 +806,7 @@ value is developer-supplied at test time, never attacker-controlled, so
 the shared block above is included for completeness rather than because
 it currently applies.
 
-Report findings with severity (critical / high / medium / low /
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings with severity (critical / high / medium / low /
 informational). For each, state the file, line, the vulnerability
 class, and a recommended fix.
 
@@ -808,6 +816,9 @@ After all agents complete:
 
 - [ ] Wave 1 passed (`pre-commit run --all-files` clean, `npm run
       corpus` run against a real patch set, greps reviewed).
+- [ ] `origin` fetched and `AUDIT_RANGE` resolved and recorded.
+- [ ] Every wave 2 report states the insertions and deletions it read, and
+      the totals match the audit range.
 - [ ] Wave 2 findings reviewed.
 - [ ] Any blocking findings from 2a/2b/2c fixed and re-verified.
 - [ ] Security findings assessed -- critical and high must be fixed
