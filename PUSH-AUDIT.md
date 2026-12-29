@@ -23,10 +23,52 @@ apply judgment. They can be spawned in parallel.
 The management session reviews all findings, fixes any issues, and
 confirms the push.
 
-The default branch is `develop`, not `main`, so every diff command below
-is against `develop...HEAD`.
+<!-- shared-block: audit-range-rule v1 -->
+Audit range (shared block; do not edit -- the canonical copy lives
+in shakenfist/development at
+`templates/shared-blocks/audit-range-rule.md`):
+
+- Fetch first. The default range runs from the remote-tracking
+  default branch to `HEAD`, with three dots. Never diff against a
+  local branch: a stale one silently adds other people's work to the
+  audit.
+- Write each command's range as
+  `"${AUDIT_RANGE:-origin/<default-branch>...HEAD}"`, with this
+  repository's default branch spelled out. A bare `$AUDIT_RANGE`
+  that is unset leaves `git diff` comparing the working tree with
+  the index, which is empty on a clean checkout, so every check
+  passes over nothing.
+- Work that has already landed is outside the default range. Audit
+  it from its recorded landings: `<sha>^1..<sha>` for a merge
+  commit, `<first>^..<last>` for commits that landed directly. Read
+  several landings one at a time and pool the findings, or read the
+  union of their diffs. Never use one span from the first landing to
+  the last: it also holds unrelated work.
+- A sub-agent's shell inherits nothing. Give every reviewer the
+  resolved range, or a patch file made from it, including when
+  another document sends a reviewer to a brief in this file.
+- Every review reports the insertions and deletions it read. An
+  empty diff, or totals that do not match the range, means the work
+  was not audited, not that it passed.
+<!-- shared-block-end -->
+
+In this project the default branch is `develop`, not `main`, so the range
+spelled out in every command below is `origin/develop...HEAD`. Each brief
+writes the range as that expression; the management session resolves it
+before handing a brief to a reviewer. Landed work here is a merge-queue
+merge commit, so audit it as `<merge-sha>^1..<merge-sha>`; the exception is
+prune-reviews' direct review-state commits, which are `<first>^..<last>`.
 
 ## Wave 1: Mechanical checks
+
+First fetch and record the range, so every later command and brief uses the
+same one:
+
+```bash
+git fetch origin
+export AUDIT_RANGE="${AUDIT_RANGE:-origin/develop...HEAD}"  # or a landing range
+git diff --shortstat "$AUDIT_RANGE"  # the totals every review reports
+```
 
 ```
 pre-commit run --all-files
@@ -60,30 +102,30 @@ Then the grep-level checks on the diff:
 # Lines over 100 characters in new TypeScript -- Biome already enforces
 # this at commit time, so a hit here means pre-commit was bypassed or the
 # line is inside a string/comment Biome does not rewrap
-git diff develop...HEAD -- '*.ts' | grep -nE '^\+[^+].{100,}'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" -- '*.ts' | grep -nE '^\+[^+].{100,}'
 
 # A new runtime dependency. Hunky Dory has none by design (D2 in the
 # fleet's TypeScript onboarding plan): everything it needs is either a
 # devDependency (typescript, @biomejs/biome, @types/*) or provided by the
 # extension host (vscode) or node itself
-git diff develop...HEAD -- package.json | grep -nE '^\+\s*"dependencies"'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" -- package.json | grep -nE '^\+\s*"dependencies"'
 
 # TODO / FIXME / HACK / XXX, and new lint suppressions
-git diff develop...HEAD -- '*.ts' | grep -nE '^\+.*\b(TODO|FIXME|HACK|XXX)\b'
-git diff develop...HEAD -- '*.ts' | grep -nE '^\+.*(biome-ignore|@ts-ignore|@ts-expect-error)'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" -- '*.ts' | grep -nE '^\+.*\b(TODO|FIXME|HACK|XXX)\b'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" -- '*.ts' | grep -nE '^\+.*(biome-ignore|@ts-ignore|@ts-expect-error)'
 
 # A relative link added to README.md, or one in docs/ that leaves docs/.
 # Both must be absolute https://github.com/shakenfist/hunkydory/blob/develop/...
 # URLs -- see the readme-absolute-links and docs-external-links criteria
-git diff develop...HEAD -- README.md docs/ | grep -nP '^\+.*\]\((?!https?://|#)[^)]+\)'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" -- README.md docs/ | grep -nP '^\+.*\]\((?!https?://|#)[^)]+\)'
 
 # Build output or the packaged extension staged by mistake. out/,
 # node_modules/ and *.vsix are gitignored; a hit here means something
 # was force-added
-git diff develop...HEAD --name-only -- out/ node_modules/ '*.vsix'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" --name-only -- out/ node_modules/ '*.vsix'
 
 # Documentation touched at all (warns if none)
-git diff develop...HEAD --name-only -- 'docs/*' '*.md'
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" --name-only -- 'docs/*' '*.md'
 ```
 
 Exit condition: wave 1 passes when `pre-commit` and the corpus check are
@@ -107,7 +149,8 @@ The mechanical sweep has already extracted TODO/FIXME comments, new lint
 suppressions, and any new runtime dependency. Take that report as input,
 and triage each: blocking or advisory, and why.
 
-Then the judgment-level review of `git diff develop...HEAD`:
+Then the judgment-level review of
+`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"`:
 
 - **The vscode-free boundary.** `src/diff.ts` and `src/recount.ts` must
   never import `vscode` — that is what lets the test suite and the
@@ -382,7 +425,7 @@ language. hunkydory's own equivalent, for what actually applies here:
   together, with a stated reason, not as a side effect of an unrelated
   change.
 
-Report findings as a bullet list. For each, state the file, line, and
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list. For each, state the file, line, and
 whether it is blocking or advisory.
 
 ### 2b. Test review
@@ -394,8 +437,8 @@ whether it is blocking or advisory.
 
 **Brief for sub-agent:**
 
-Review `git diff develop...HEAD` for test coverage. The suites are
-`test/recount.test.ts` (`node --test`, exercised by `npm test`) and
+Review `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` for test coverage.
+The suites are `test/recount.test.ts` (`node --test`, exercised by `npm test`) and
 `test/corpus.ts` (`npm run corpus`), the round-trip regression against a
 directory of real patches described in `AGENTS.md`.
 
@@ -500,7 +543,7 @@ the change under review and to the findings you report about it:
   in shakenfist/development.
 <!-- shared-block-end -->
 
-Report findings as a bullet list grouped by file.
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list grouped by file.
 
 ### 2c. Documentation review
 
@@ -512,7 +555,7 @@ Report findings as a bullet list grouped by file.
 **Brief for sub-agent:**
 
 Check that documentation matches the current code state. Read
-`git diff develop...HEAD` and verify:
+`git diff "${AUDIT_RANGE:-origin/develop...HEAD}"` and verify:
 
 <!-- shared-block: readme-discipline v2 -->
 README discipline (shared block; do not edit -- the canonical
@@ -676,8 +719,8 @@ canonical copy lives in shakenfist/development at
   invariants, and together they stand in for one. Do not raise the
   absence as a finding.
 
-Report findings as a bullet list. "No documentation gaps found" is a
-valid answer.
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings as a bullet list. "No documentation gaps found" is a
+valid answer only when those totals are non-empty and match the range.
 
 ### 2d. Security review
 
@@ -688,8 +731,8 @@ valid answer.
 
 **Brief for sub-agent:**
 
-Security review of `git diff develop...HEAD`. Read the actual code, not
-just the diff summary.
+Security review of `git diff "${AUDIT_RANGE:-origin/develop...HEAD}"`.
+Read the actual code, not just the diff summary.
 
 The threat model here is specific to a published editor extension: this
 repository has no server and holds no data of its own, but once
@@ -763,7 +806,7 @@ value is developer-supplied at test time, never attacker-controlled, so
 the shared block above is included for completeness rather than because
 it currently applies.
 
-Report findings with severity (critical / high / medium / low /
+Begin the report with the insertions and deletions you read (`git diff --shortstat <range>`). Report findings with severity (critical / high / medium / low /
 informational). For each, state the file, line, the vulnerability
 class, and a recommended fix.
 
@@ -773,6 +816,9 @@ After all agents complete:
 
 - [ ] Wave 1 passed (`pre-commit run --all-files` clean, `npm run
       corpus` run against a real patch set, greps reviewed).
+- [ ] `origin` fetched and `AUDIT_RANGE` resolved and recorded.
+- [ ] Every wave 2 report states the insertions and deletions it read, and
+      the totals match the audit range.
 - [ ] Wave 2 findings reviewed.
 - [ ] Any blocking findings from 2a/2b/2c fixed and re-verified.
 - [ ] Security findings assessed -- critical and high must be fixed
