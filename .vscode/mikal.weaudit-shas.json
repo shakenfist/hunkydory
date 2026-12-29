@@ -89,6 +89,10 @@
       "sha": "67837160fbf50a8b3bf4da01988e86085699d052",
       "date": "2026-10-18"
     },
+    "docs/development.md": {
+      "sha": "b58f749f3b6128ee4292aa31df9efc144364910d",
+      "date": "2026-12-29"
+    },
     "docs/hunk-format.md": {
       "sha": "32e390db79f736b341f139d44c8d70f0f50e198e",
       "date": "2026-10-17"
@@ -201,6 +205,10 @@
       "sha": "2b50a3fb12998ac9f3e1400977576a69d0411b02",
       "date": "2026-12-21"
     },
+    "tools/container-image.sh": {
+      "sha": "7efd0c58000b2fd10a2208b01f64024ad77e4fba",
+      "date": "2026-12-29"
+    },
     "tools/editor-test-docker.sh": {
       "sha": "0df0cc6bc0c097f588796edf3921d9615896e2f2",
       "date": "2026-10-17"
@@ -232,6 +240,10 @@
     "tools/review-tracking.sh": {
       "sha": "fcadd30b9cea7aec8c747c7f43ef1864bc01bbef",
       "date": "2026-10-28"
+    },
+    "tools/source-size-ratchet.py": {
+      "sha": "815fb268f3f20db5e8430d9436fb91906861e3d9",
+      "date": "2026-12-29"
     },
     "tools/vsix-digest.sh": {
       "sha": "2ab84621062c3dcb55f5d483d2c381bf8f7650ad",
