@@ -25,10 +25,6 @@
       "sha": "9a2b298451e1b2c813326b75f2adc92bce012f4b",
       "date": "2026-12-04"
     },
-    ".github/workflows/codeql-analysis.yml": {
-      "sha": "abdba0a960abdd6d89f02b78b58ff89c07f6aefd",
-      "date": "2026-12-04"
-    },
     ".github/workflows/export-repo-config.yml": {
       "sha": "b9b3936053b8685ef0ae47f656b2f35aa62ba637",
       "date": "2026-10-18"
@@ -44,14 +40,6 @@
     ".github/workflows/pr-retest.yml": {
       "sha": "dab99349ea1867e984ae0e5fc73f70ec00cb519b",
       "date": "2026-10-18"
-    },
-    ".github/workflows/prune-reviews.yml": {
-      "sha": "e26503ce741b47a1e1fa6edceae8ab710619ac54",
-      "date": "2026-11-22"
-    },
-    ".github/workflows/release.yml": {
-      "sha": "38935227f9ecaf729417e0a8acd452bb8a22c0aa",
-      "date": "2026-12-04"
     },
     ".github/workflows/secret-scan.yml": {
       "sha": "0677195bb6d4dca2996f30ce7c174fddb19f7704",
