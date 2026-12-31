@@ -1,6 +1,17 @@
 {
   "version": 1,
   "files": {
+    ".github/workflows/prune-reviews.yml": {
+      "sha": "3b39f6a432bce1a569a70659f8e42695631278ae",
+      "date": "2027-01-01",
+      "imported": {
+        "repo": "shakenfist/development",
+        "reviewer": "mikal",
+        "path": ".github/workflows/prune-reviews.yml",
+        "commit": "2c645310c4443b0210e7b1959484a22ef0a50dcf",
+        "verified": true
+      }
+    },
     "tools/ci-prune-reviews.sh": {
       "sha": "3c00a9489c0b571bfdd0d1f1170344cfc33b44ff",
       "date": "2026-11-01",
