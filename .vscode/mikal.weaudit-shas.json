@@ -61,6 +61,10 @@
       "sha": "bc87d2220e9e1f387178df9deb2f508fd4393dbb",
       "date": "2026-10-17"
     },
+    "PUSH-AUDIT.md": {
+      "sha": "6f236935487deb6f031dc4edca3c61c4c5014892",
+      "date": "2027-01-02"
+    },
     "README.md": {
       "sha": "af2e70e27edc8d6fb30d4959c48b23c35c47f891",
       "date": "2026-10-21"
@@ -200,6 +204,10 @@
     "tools/comment-block-exclude": {
       "sha": "2b50a3fb12998ac9f3e1400977576a69d0411b02",
       "date": "2026-12-21"
+    },
+    "tools/container-image.sh": {
+      "sha": "0d44a2d9eb59db7a51f7c908dc9de2e3b2531378",
+      "date": "2027-01-02"
     },
     "tools/editor-test-docker.sh": {
       "sha": "0df0cc6bc0c097f588796edf3921d9615896e2f2",
